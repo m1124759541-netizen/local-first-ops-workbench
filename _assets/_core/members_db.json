@@ -1,0 +1,498 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-11 17:20:00",
+  "schemaNote": "AI-Ops Camp synthetic demo dataset for GitHub Pages preview (100% fictional).",
+  "members": [
+    {
+      "id": "EA-2026-001",
+      "meta": {
+        "name": "林一凡",
+        "campus": "华东分部",
+        "folderDate": "2026-10-12"
+      },
+      "basic": {
+        "grade": "进阶档 · 运营专员",
+        "school": "星图互联",
+        "phone": "13800000001",
+        "visitDate": "2026-10-12",
+        "source": "内部推荐",
+        "consultant": "顾问A",
+        "supervisor": "主讲导师A",
+        "score": "78/100",
+        "campus": "华东分部"
+      },
+      "bg": {
+        "strength": "业务需求理解快、执行力强",
+        "weakness": "复杂报表与 Prompt 结构化不稳定",
+        "prevTraining": "无",
+        "pressure": "冲刺 AI 工作流专家认证",
+        "dailyTime": "25分钟",
+        "diagTags": [
+          "Schema 漂移",
+          "流程自动化缺口"
+        ],
+        "recentScore": "78"
+      },
+      "member": {
+        "rank": "部门骨干",
+        "otherSubjects": "数据分析基础良好",
+        "prevTutoring": "零基础自学",
+        "selfExplain": [
+          "人工汇总日报耗时过长，亟需自动化"
+        ],
+        "focus": "独立操作稳定（优）",
+        "memory": "规则抽象快（优）",
+        "willingness": "高"
+      },
+      "decisionMaker": {
+        "decider": "本人决策",
+        "payer": "本人/企业报销",
+        "onSite": "已到场",
+        "opponent": "无",
+        "prevClass": "线上录播课",
+        "concern": [
+          "能否落地到日常周度报告工作流"
+        ],
+        "recognitions": [
+          "三关实操验收",
+          "沙盒无提示盲测"
+        ],
+        "support": [
+          "高"
+        ],
+        "budget": "9300-12000",
+        "note": "目标明确，希望在 Q1 考核前跑通全套日报自动化链路。",
+        "aaNote": "已成交 L2-工作流实战，每周 4h 稳步推进中。"
+      },
+      "exp": {
+        "vocab": 1820,
+        "level": "进阶档",
+        "minutes": 12.0,
+        "errors": 1,
+        "bookCode": "L2",
+        "bookRaw": "L2-工作流实战",
+        "standardBase": 2500,
+        "targetGoal": "运营中台岗 · 提效 60%+",
+        "reviewLessonsMin": 2,
+        "reviewLessonsMax": 4,
+        "scores": {
+          "prompt_parse": "96.9%",
+          "workflow_lab": "94.9%",
+          "blind_test": "95.0%"
+        },
+        "expNote": "12 分钟完成 14 个核心 Prompt 任务，仅 1 处边界误差，归入 12 分钟高潜档。"
+      },
+      "review": {
+        "success": "达标",
+        "intent": "高意向",
+        "cause": "痛点精准命中",
+        "core": "人工整理数据低效，现场 12 分钟验证 AI 批处理提效。",
+        "nextPlan": "按每周 4h 推进 L2 工作流实战。",
+        "closed": true
+      },
+      "followup": {
+        "t0": {
+          "date": "2026-10-12",
+          "result": "完成实操诊断卡与提效账单卡交付"
+        },
+        "t1": {
+          "date": "2026-10-13",
+          "result": "已成交报名 L2-工作流实战"
+        },
+        "t3": {
+          "date": "",
+          "result": ""
+        },
+        "t7": {
+          "date": "",
+          "result": ""
+        }
+      },
+      "contract": {
+        "signed": true,
+        "signDate": "2026-10-13",
+        "amount": 9300,
+        "weeklyHours": 4.0,
+        "startDate": "2026-10-18"
+      },
+      "delivery": {
+        "lib": "L2",
+        "totalWords": 1195,
+        "learnedWords": 784,
+        "progress": 65.6,
+        "newHours": 16.0,
+        "speed": 196.0,
+        "status": "✅ 正常推进",
+        "examRate": 96.0,
+        "reviewRate": 94.0,
+        "diagnosis": "🟢 交付健康 · Prompt 拆解与工作流实操均超 90%"
+      },
+      "verdict": {
+        "type": "已成交",
+        "reason": "实操达标并匹配企业报销窗口"
+      }
+    },
+    {
+      "id": "EA-2026-002",
+      "meta": {
+        "name": "苏雨桐",
+        "campus": "华南分部",
+        "folderDate": "2026-11-05"
+      },
+      "basic": {
+        "grade": "进阶档 · 产品经理",
+        "school": "云鲸数科",
+        "phone": "13800000002",
+        "visitDate": "2026-11-05",
+        "source": "公开课转化",
+        "consultant": "顾问B",
+        "supervisor": "主讲导师A",
+        "score": "82/100",
+        "campus": "华南分部"
+      },
+      "bg": {
+        "strength": "原型拆解与需求文档能力强",
+        "weakness": "多 Agent 异常处理与 API 对接薄弱",
+        "prevTraining": "Prompt 入门营",
+        "pressure": "主导公司 Q1 智能客服项目",
+        "dailyTime": "20分钟",
+        "diagTags": [
+          "异常兜底缺失",
+          "结构化输出不稳"
+        ],
+        "recentScore": "82"
+      },
+      "member": {
+        "rank": "高级专员",
+        "otherSubjects": "交互设计优秀",
+        "prevTutoring": "无",
+        "selfExplain": [
+          "需要把 PRD 自动转为可执行测试用例"
+        ],
+        "focus": "独立操作稳定",
+        "memory": "逻辑严谨",
+        "willingness": "高"
+      },
+      "decisionMaker": {
+        "decider": "本人决策",
+        "payer": "本人",
+        "onSite": "已到场",
+        "opponent": "无",
+        "prevClass": "无",
+        "concern": [
+          "实训时间能否匹配周末集中安排"
+        ],
+        "recognitions": [
+          "三关实操验收"
+        ],
+        "support": [
+          "中"
+        ],
+        "budget": "9000-12000",
+        "note": "周末集中实训节奏匹配，重点攻克工作流异常分支。",
+        "aaNote": "已成交 L2-工作流实战，周末集中学习。"
+      },
+      "exp": {
+        "vocab": 1650,
+        "level": "进阶档",
+        "minutes": 14.0,
+        "errors": 2,
+        "bookCode": "L2",
+        "bookRaw": "L2-工作流实战",
+        "standardBase": 2500,
+        "targetGoal": "AI 产品经理 · 智能工作流专家",
+        "reviewLessonsMin": 2,
+        "reviewLessonsMax": 4,
+        "scores": {},
+        "expNote": "14 分钟完成 14 项实操任务，2 处细节偏差，落入标准 14 分钟档。"
+      },
+      "review": {
+        "success": "达标",
+        "intent": "高意向",
+        "cause": "项目上线节点紧迫",
+        "core": "急需掌握可落地的 JSON Schema 与 Webhook 自动化。",
+        "nextPlan": "每周周末集中 4h 实训。",
+        "closed": true
+      },
+      "followup": {
+        "t0": {
+          "date": "2026-11-05",
+          "result": "交付实操诊断卡与提效账单卡"
+        },
+        "t1": {
+          "date": "2026-11-06",
+          "result": "确认成交排期"
+        },
+        "t3": {
+          "date": "",
+          "result": ""
+        },
+        "t7": {
+          "date": "",
+          "result": ""
+        }
+      },
+      "contract": {
+        "signed": true,
+        "signDate": "2026-11-06",
+        "amount": 9300,
+        "weeklyHours": 4.0,
+        "startDate": "2026-11-10"
+      },
+      "delivery": {
+        "lib": "L2",
+        "totalWords": 1195,
+        "learnedWords": 600,
+        "progress": 50.2,
+        "newHours": 12.0,
+        "speed": 168.0,
+        "status": "✅ 正常推进",
+        "examRate": 91.0,
+        "reviewRate": 89.5,
+        "diagnosis": "🟢 交付健康 · 按进度推进中"
+      },
+      "verdict": {
+        "type": "已成交",
+        "reason": "周末集中班排期稳定"
+      }
+    },
+    {
+      "id": "WB-2026-003",
+      "meta": {
+        "name": "周明远",
+        "campus": "华东分部",
+        "folderDate": "2026-12-01"
+      },
+      "basic": {
+        "grade": "高阶档 · 数据分析师",
+        "school": "极光智算",
+        "phone": "13800000003",
+        "visitDate": "2026-12-01",
+        "source": "老成员转介",
+        "consultant": "顾问A",
+        "supervisor": "主讲导师A",
+        "score": "88/100",
+        "campus": "华东分部"
+      },
+      "bg": {
+        "strength": "SQL 与 Python 清洗能力扎实",
+        "weakness": "跨系统 Agent 协同调度经验不足",
+        "prevTraining": "Python 自动化",
+        "pressure": "搭建部门级自动化质检中台",
+        "dailyTime": "30分钟",
+        "diagTags": [
+          "多Agent协同",
+          "异常熔断"
+        ],
+        "recentScore": "88"
+      },
+      "member": {
+        "rank": "资深分析",
+        "otherSubjects": "BI 看板精通",
+        "prevTutoring": "无",
+        "selfExplain": [
+          "希望把人工核表升级为只读断言自动巡检"
+        ],
+        "focus": "极高",
+        "memory": "极强",
+        "willingness": "高"
+      },
+      "decisionMaker": {
+        "decider": "本人决策",
+        "payer": "企业采购",
+        "onSite": "已到场",
+        "opponent": "无",
+        "prevClass": "无",
+        "concern": [
+          "企业内训案例匹配度"
+        ],
+        "recognitions": [
+          "三关实操验收",
+          "只读断言架构"
+        ],
+        "support": [
+          "高"
+        ],
+        "budget": "11730",
+        "note": "高潜技术型成员，已成交 L3-Agent 自动化。",
+        "aaNote": "已成交 L3-Agent 自动化，进度超前。"
+      },
+      "exp": {
+        "vocab": 2680,
+        "level": "高阶档",
+        "minutes": 10.0,
+        "errors": 0,
+        "bookCode": "L3",
+        "bookRaw": "L3-Agent自动化",
+        "standardBase": 3500,
+        "targetGoal": "数据工程与 AI 架构专家",
+        "reviewLessonsMin": 2,
+        "reviewLessonsMax": 4,
+        "scores": {},
+        "expNote": "10 分钟 0 误差通关实操测评，落入 10 分钟顶尖档。"
+      },
+      "review": {
+        "success": "达标",
+        "intent": "高意向",
+        "cause": "需求契合度高",
+        "core": "直接对标多 Agent 自动化质检工作流。",
+        "nextPlan": "每周 4h 高阶冲刺。",
+        "closed": true
+      },
+      "followup": {
+        "t0": {
+          "date": "2026-12-01",
+          "result": "交付实操诊断卡"
+        },
+        "t1": {
+          "date": "2026-12-02",
+          "result": "完成企业成交"
+        },
+        "t3": {
+          "date": "",
+          "result": ""
+        },
+        "t7": {
+          "date": "",
+          "result": ""
+        }
+      },
+      "contract": {
+        "signed": true,
+        "signDate": "2026-12-02",
+        "amount": 11730,
+        "weeklyHours": 4.0,
+        "startDate": "2026-12-05"
+      },
+      "delivery": {
+        "lib": "L3",
+        "totalWords": 1740,
+        "learnedWords": 448,
+        "progress": 25.7,
+        "newHours": 8.0,
+        "speed": 224.0,
+        "status": "✅ 正常推进",
+        "examRate": 98.0,
+        "reviewRate": 95.0,
+        "diagnosis": "🟢 交付优秀 · 实操速度达 224 任务点/节"
+      },
+      "verdict": {
+        "type": "已成交",
+        "reason": "高阶自动化标杆成员"
+      }
+    },
+    {
+      "id": "WB-2026-004",
+      "meta": {
+        "name": "沈知行",
+        "campus": "华南分部",
+        "folderDate": "2026-12-08"
+      },
+      "basic": {
+        "grade": "入门档 · 项目助理",
+        "school": "启航科技",
+        "phone": "13800000004",
+        "visitDate": "2026-12-08",
+        "source": "线上咨询",
+        "consultant": "顾问B",
+        "supervisor": "主讲导师B",
+        "score": "65/100",
+        "campus": "华南分部"
+      },
+      "bg": {
+        "strength": "沟通协调认真、愿意动手试错",
+        "weakness": "对 Prompt 边界条件与结构化格式不敏感",
+        "prevTraining": "无",
+        "pressure": "希望胜任团队日常信息汇总与会议纪要自动化",
+        "dailyTime": "15分钟",
+        "diagTags": [
+          "待巩固基础",
+          "T+3 跟进中"
+        ],
+        "recentScore": "65"
+      },
+      "member": {
+        "rank": "新人入职期",
+        "otherSubjects": "文档排版规范",
+        "prevTutoring": "无",
+        "selfExplain": [
+          "第一次系统接触工作流工具，细节容易漏配"
+        ],
+        "focus": "中等",
+        "memory": "需模板辅助",
+        "willingness": "中"
+      },
+      "decisionMaker": {
+        "decider": "本人决策",
+        "payer": "本人",
+        "onSite": "已到场",
+        "opponent": "无",
+        "prevClass": "无",
+        "concern": [
+          "担心零代码背景学不会"
+        ],
+        "recognitions": [
+          "手把手实操带练"
+        ],
+        "support": [
+          "高"
+        ],
+        "budget": "7800",
+        "note": "未成交培育中，处于 T+3 阶梯回访窗口。",
+        "aaNote": "待 T+3 回访，建议从 L1-Prompt基础 切入。"
+      },
+      "exp": {
+        "vocab": 820,
+        "level": "入门档",
+        "minutes": 17.0,
+        "errors": 4,
+        "bookCode": "L1",
+        "bookRaw": "L1-Prompt基础",
+        "standardBase": 1600,
+        "targetGoal": "高效办公与自动化项目管理",
+        "reviewLessonsMin": 2,
+        "reviewLessonsMax": 4,
+        "scores": {},
+        "expNote": "17 分钟完成 14 项实操任务，4 处误差，建议先打牢 L1 基础。"
+      },
+      "review": {
+        "success": "未达标",
+        "intent": "中意向",
+        "cause": "担心上手门槛",
+        "core": "需提供入门档标准模板包降低起步焦虑。",
+        "nextPlan": "T+3 发送 L1 入门实战案例并电话跟进。",
+        "closed": false
+      },
+      "followup": {
+        "t0": {
+          "date": "2026-12-08",
+          "result": "发送实操诊断卡"
+        },
+        "t1": {
+          "date": "2026-12-09",
+          "result": "反馈希望看同岗位提效对比案例"
+        },
+        "t3": {
+          "date": "",
+          "result": ""
+        },
+        "t7": {
+          "date": "",
+          "result": ""
+        }
+      },
+      "contract": {
+        "signed": false,
+        "signDate": "",
+        "amount": 0,
+        "weeklyHours": 0,
+        "startDate": ""
+      },
+      "delivery": null,
+      "verdict": {
+        "type": "跟进中",
+        "reason": "T+3 阶梯回访窗口内"
+      }
+    }
+  ]
+}

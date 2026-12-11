@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "project": "local-first-ops-workbench",
+    "updated": "2026-12-11"
+  },
+  "readme_coverage": {
+    "README.md": ["S01", "S02", "S03", "S04", "S05", "S06"]
+  },
+  "data_sources": {
+    "成员画像真源": "_assets/_core/members_db.json",
+    "经营大盘真源": "_assets/_core/dashboard_data.json"
+  },
+  "shared_params": {
+    "workbench_html": "index.html"
+  },
+  "scripts": [
+    {
+      "id": "S01",
+      "path": "scripts/sync_dashboard.py",
+      "lang": "python3",
+      "group": "core_sync",
+      "status": "active",
+      "purpose": "经营大盘离线数据桥生成器（输出 _assets/_core/dashboard_data.json/.js）",
+      "entry": "python3 scripts/sync_dashboard.py",
+      "deps": ["json"],
+      "readme": "README.md",
+      "params": {}
+    },
+    {
+      "id": "S02",
+      "path": "scripts/build_member_archive_html.py",
+      "lang": "python3",
+      "group": "core_sync",
+      "status": "active",
+      "purpose": "成员档案离线数据桥同步器（输出 _assets/_core/members_db.json/.js）",
+      "entry": "python3 scripts/build_member_archive_html.py",
+      "deps": ["json"],
+      "readme": "README.md",
+      "params": {}
+    },
+    {
+      "id": "S03",
+      "path": "scripts/build_sop_index.py",
+      "lang": "python3",
+      "group": "core_sync",
+      "status": "active",
+      "purpose": "SOP 全文检索索引生成器（输出 _assets/_core/sop_index.js）",
+      "entry": "python3 scripts/build_sop_index.py",
+      "deps": ["json"],
+      "readme": "README.md",
+      "params": {}
+    },
+    {
+      "id": "S04",
+      "path": "scripts/workbench_healthcheck.py",
+      "lang": "python3",
+      "group": "governance",
+      "status": "active",
+      "purpose": "工作台 4 项硬门禁体检脚本",
+      "entry": "python3 scripts/workbench_healthcheck.py",
+      "deps": ["json"],
+      "readme": "README.md",
+      "params": {}
+    },
+    {
+      "id": "S05",
+      "path": "governance/selfcheck.py",
+      "lang": "python3",
+      "group": "governance",
+      "status": "active",
+      "purpose": "脚本登记层只读回归自检",
+      "entry": "python3 governance/selfcheck.py",
+      "deps": [],
+      "readme": "README.md",
+      "params": {}
+    },
+    {
+      "id": "S06",
+      "path": "governance/gen_skill_index.py",
+      "lang": "python3",
+      "group": "governance",
+      "status": "active",
+      "purpose": "Skill 清单自动索引生成器",
+      "entry": "python3 governance/gen_skill_index.py",
+      "deps": [],
+      "readme": "README.md",
+      "params": {}
+    }
+  ]
+}

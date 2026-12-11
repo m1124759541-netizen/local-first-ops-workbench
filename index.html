@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Ops Camp · 本地优先运营中台工作台（Offline Workbench）</title>
+<style>
+:root {
+  --bg: #f4f7fb;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --green: #16a34a;
+  --green-soft: #dcfce7;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  background: radial-gradient(circle at 12% 10%, #e0ecff 0%, #f4f7fb 45%, #eef2f9 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.55;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.82);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.brand-badge {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff;
+  padding: 4px 10px; border-radius: 8px; font-size: 12px; letter-spacing: 0.4px;
+}
+.nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab-btn {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  padding: 7px 14px; border-radius: 10px; cursor: pointer; font-size: 13.5px; font-weight: 600;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover { background: rgba(37, 99, 235, 0.06); color: var(--text); }
+.tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24); }
+.container { max-width: 1320px; margin: 24px auto; padding: 0 20px 48px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.card {
+  background: var(--surface); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+}
+.card-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.card-sub { font-size: 12.5px; color: var(--muted); }
+.pill-group { display: flex; gap: 6px; }
+.pill-btn {
+  border: 1px solid var(--border); background: #fff; color: var(--muted);
+  padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.kpi-box {
+  background: var(--surface-solid); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px;
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; letter-spacing: -0.5px; }
+.kpi-meta { font-size: 12px; color: var(--muted); }
+.two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+@media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; color: var(--muted); font-weight: 600; background: rgba(248, 250, 252, 0.8); }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600;
+}
+.badge-green { background: var(--green-soft); color: var(--green); }
+.badge-amber { background: var(--amber-soft); color: var(--amber); }
+.badge-red { background: var(--red-soft); color: var(--red); }
+.badge-blue { background: var(--primary-soft); color: var(--primary); }
+.bar-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #0ea5e9); }
+.split-crm { display: grid; grid-template-columns: 340px 1fr; gap: 18px; }
+@media (max-width: 900px) { .split-crm { grid-template-columns: 1fr; } }
+.member-item {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+  background: #fff; cursor: pointer; margin-bottom: 8px; transition: all 0.15s;
+}
+.member-item:hover { border-color: var(--primary); }
+.member-item.active { border-color: var(--primary); background: var(--primary-soft); }
+.search-input {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: 10px; font-size: 13.5px; background: #fff; margin-bottom: 12px;
+}
+.search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.pattern-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+}
+.pattern-tag { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 4px; }
+.pattern-title { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+.pattern-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+.code-snippet {
+  background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; white-space: pre-wrap;
+}
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; background: #fff;
+}
+.sop-hit {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 10px;
+}
+mark { background: #fef08a; padding: 0 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">AI-Ops Camp</span>
+    <span>本地优先运营中台工作台</span>
+    <span id="dataStatus" class="badge badge-green">离线数据桥已就绪</span>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-dashboard', this)">1. 经营大盘</button>
+    <button class="tab-btn" onclick="switchTab('tab-crm', this)">2. 画像与回访雷达</button>
+    <button class="tab-btn" onclick="switchTab('tab-roi', this)">3. AI 提效测算 &amp; Prompt 模式库</button>
+    <button class="tab-btn" onclick="switchTab('tab-sop', this)">4. SOP 全文检索</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: 经营大盘 -->
+  <section id="tab-dashboard" class="panel active">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">多区域实训营经营大盘</div>
+          <div class="card-sub" id="dashUpdated">离线直连 _assets/_core/dashboard_data.js（100% 虚构演示数据）</div>
+        </div>
+        <div class="pill-group" id="campusPills">
+          <button class="pill-btn active" onclick="setDashCampus('all', this)">全局汇总</button>
+          <button class="pill-btn" onclick="setDashCampus('华东分部', this)">华东分部</button>
+          <button class="pill-btn" onclick="setDashCampus('华南分部', this)">华南分部</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="dashKpis"></div>
+      <div class="kpi-grid" id="dashHealthKpis"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">月度转化与营收趋势</div>
+          <div class="card-sub">实操体验 → 达标 → 成单转化链路</div>
+        </div>
+        <div id="trendTableWrap"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">未成单卡点归因与应对策略</div>
+          <div class="card-sub">聚焦可干预的过程瓶颈</div>
+        </div>
+        <div id="lossReasonWrap"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">在训成员交付进度与复盘实况</div>
+        <div class="card-sub">按实训任务完成率与阶段验收正确率自动诊断</div>
+      </div>
+      <div id="deliveryTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 画像与回访雷达 -->
+  <section id="tab-crm" class="panel">
+    <div class="split-crm">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div class="card-title">成员档案真源</div>
+          <span class="badge badge-blue" id="crmCount">0 人</span>
+        </div>
+        <input class="search-input" id="crmSearch" placeholder="按姓名、编号、目标岗位检索..." oninput="renderCrmList()">
+        <div id="crmList"></div>
+      </div>
+      <div class="card" style="margin-bottom:0;" id="crmDetail">
+        <div class="card-sub">点击左侧成员卡片查看五维画像、实操测评与 T+0/1/3/7 回访轨迹。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: AI 提效测算 & Prompt 模式库 -->
+  <section id="tab-roi" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">AI 工作流提效账单测算器</div>
+          <div class="card-sub">量化对比「纯手工处理」与「AI 自动化流水线」的时间与人力成本差额</div>
+        </div>
+      </div>
+      <div class="calc-grid">
+        <div class="field">
+          <label>周度重复任务次数</label>
+          <input type="number" id="roiFreq" value="20" min="1" oninput="runRoiCalc()">
+        </div>
+        <div class="field">
+          <label>手工单次耗时（分钟）</label>
+          <input type="number" id="roiManualMin" value="45" min="1" oninput="runRoiCalc()">
+        </div>
+        <div class="field">
+          <label>AI 自动化后单次耗时（分钟）</label>
+          <input type="number" id="roiAiMin" value="6" min="1" oninput="runRoiCalc()">
+        </div>
+        <div class="field">
+          <label>人力等效时薪（元/小时）</label>
+          <input type="number" id="roiRate" value="80" min="10" oninput="runRoiCalc()">
+        </div>
+      </div>
+      <div class="kpi-grid" id="roiOutput"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">AI-Ops 核心 Prompt 与工作流模式库</div>
+          <div class="card-sub">覆盖数据质检、结构化提取、确定性渲染与多 Agent 协作治理</div>
+        </div>
+        <input class="search-input" style="max-width:280px;margin:0;" id="patternSearch" placeholder="筛选模式..." oninput="renderPatterns()">
+      </div>
+      <div class="grid-cards" id="patternGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SOP 全文检索 -->
+  <section id="tab-sop" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">SOP 规范离线全文检索</div>
+          <div class="card-sub" id="sopMeta">离线加载 _assets/_core/sop_index.js</div>
+        </div>
+      </div>
+      <input class="search-input" id="sopQuery" placeholder="输入关键词（如：单一事实源、二维判定、回访、健康度）..." oninput="renderSopResults()">
+      <div id="sopResults"></div>
+    </div>
+  </section>
+</main>
+
+<script src="_assets/_core/members_db.js"></script>
+<script src="_assets/_core/dashboard_data.js"></script>
+<script src="_assets/_core/sop_index.js"></script>
+<script>
+let currentCampus = 'all';
+let selectedMemberId = null;
+
+const PROMPT_PATTERNS = [
+  {
+    tag: 'Data Guard',
+    title: '01 · 声明式规则分离（Single Source of Truth）',
+    desc: '将所有业务阈值、枚举与公式参数抽离至 rules.yaml，校验代码保持纯逻辑与只读幂等。',
+    snippet: 'Rule Layer: config/rules.yaml\nEngine: read-only assertions -> exit code 0/1\nGate: block release pack on any ERROR'
+  },
+  {
+    tag: 'Deterministic UI',
+    title: '02 · JSON 提取 + 本地确定性出图',
+    desc: '大模型仅负责把非结构化反馈提取为严格 JSON，排版与像素渲染交由本地 Swift/Python 执行，零乱码零算错。',
+    snippet: 'LLM(Unstructured Text) -> Strict JSON Schema\nLocal Renderer(JSON) -> @2x Retina PNG + .meta.json'
+  },
+  {
+    tag: 'Cross Audit',
+    title: '03 · Sidecar 元数据反向核验',
+    desc: '渲染图片时同步输出同名 .meta.json，下游质检引擎通过比对 sidecar 与核心台账数值实现交付物机检。',
+    snippet: 'card.png + card.meta.json\nassert meta.total_tasks == rules.modules[code].tasks'
+  },
+  {
+    tag: 'Lifecycle Ops',
+    title: '04 · T+0/1/3/7 阶梯回访状态机',
+    desc: '未成单高潜线索自动进入 14 天红绿灯跟进窗口，成单即自动退出，超期归入季度集中唤醒池。',
+    snippet: 'Stage: T+0(Diagnosis) -> T+1 -> T+3 -> T+7\nExit Condition: contract.signed == true'
+  },
+  {
+    tag: 'Multi-Agent Git',
+    title: '05 · 多 AI 客户端协作与 Git Hook 门禁',
+    desc: '通过 registry.json 登记活跃脚本，pre-commit 自动拦截未登记脚本、敏感词与中文路径漏检。',
+    snippet: 'git -c core.quotepath=false diff --cached --name-only\n--author="Gemini <gemini@local>"'
+  },
+  {
+    tag: 'Metrics Design',
+    title: '06 · 四项过程健康度预警指标',
+    desc: '在结果指标之外建立领先过程指标：决策人到场率、阶梯回访完成率、定金转化率、满任务待结营积压率。',
+    snippet: 'decider_present >= 70% | deposit_conv >= 85%\nbacklog_ratio <= 15%   | followup_t1 >= 90%'
+  }
+];
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function setDashCampus(campus, btn) {
+  currentCampus = campus;
+  document.querySelectorAll('#campusPills .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const db = window.__AIOPS_DASHBOARD__;
+  if (!db || !db.summary) {
+    document.getElementById('dataStatus').textContent = '未检测到演示数据';
+    document.getElementById('dataStatus').className = 'badge badge-red';
+    return;
+  }
+  const s = db.summary[currentCampus] || db.summary.all || Object.values(db.summary)[0];
+  document.getElementById('dashUpdated').textContent =
+    `数据快照：${db.updated_at || '-'} ｜ 当前视图：${currentCampus === 'all' ? '全局汇总' : currentCampus}（100% 虚构演示数据）`;
+
+  document.getElementById('dashKpis').innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">实操体验达标率</div><div class="kpi-val">${s.success_rate}%</div><div class="kpi-meta">达标 ${s.success} / 到访 ${s.visited}</div></div>
+    <div class="kpi-box"><div class="kpi-label">达标成单转化率</div><div class="kpi-val">${s.sign_rate}%</div><div class="kpi-meta">成单 ${s.signed} / 达标 ${s.success}</div></div>
+    <div class="kpi-box"><div class="kpi-label">在训 / 已结营人数</div><div class="kpi-val">${s.active_members} / ${s.graduated}</div><div class="kpi-meta">平均实训进度 ${s.avg_progress}%</div></div>
+    <div class="kpi-box"><div class="kpi-label">近月复盘达标率</div><div class="kpi-val">${s.daka_rate_nov}%</div><div class="kpi-meta">平均验收正确率 ${s.avg_accuracy_nov}%</div></div>
+  `;
+
+  const cm = s.custom_metrics || {};
+  const dp = cm.decider_present || { value: 75, num: 27, den: 36 };
+  const fl = cm.followup_ladder || { t1: 92, t3: 78, t7: 60 };
+  const dc = cm.deposit_conversion || { value: 92.9, num: 13, den: 14 };
+  const bk = cm.full_word_backlog || { value: 7.7, num: 1, den: 13 };
+
+  document.getElementById('dashHealthKpis').innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">过程指标① · 决策人到场率</div><div class="kpi-val" style="font-size:20px;color:var(--green)">${dp.value}%</div><div class="kpi-meta">合格线 ≥70%（${dp.num}/${dp.den}）</div></div>
+    <div class="kpi-box"><div class="kpi-label">过程指标② · 阶梯回访完成率</div><div class="kpi-val" style="font-size:20px;color:var(--primary)">${fl.t1}% / ${fl.t3}%</div><div class="kpi-meta">T+1 / T+3 完成率（T+7: ${fl.t7}%）</div></div>
+    <div class="kpi-box"><div class="kpi-label">过程指标③ · 定金转开营率</div><div class="kpi-val" style="font-size:20px;color:var(--green)">${dc.value}%</div><div class="kpi-meta">合格线 ≥85%（${dc.num}/${dc.den}）</div></div>
+    <div class="kpi-box"><div class="kpi-label">过程指标④ · 满任务待结营积压</div><div class="kpi-val" style="font-size:20px;color:var(--green)">${bk.value}%</div><div class="kpi-meta">警戒线 ≤15%（${bk.num}/${bk.den}）</div></div>
+  `;
+
+  const trends = db.monthly_trends || [];
+  document.getElementById('trendTableWrap').innerHTML = `
+    <table>
+      <thead><tr><th>月份</th><th>到访</th><th>达标</th><th>成单</th><th>达标率</th><th>成单率</th><th>实收(元)</th></tr></thead>
+      <tbody>${trends.map(t => `
+        <tr>
+          <td><b>${t.month}</b></td><td>${t.visited}</td><td>${t.success}</td><td>${t.signed}</td>
+          <td>${t.success_rate}%</td><td><span class="badge badge-blue">${t.sign_rate}%</span></td>
+          <td>¥${Number(t.revenue || 0).toLocaleString()}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+
+  const losses = db.loss_reasons || [];
+  document.getElementById('lossReasonWrap').innerHTML = losses.map(l => `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px;">
+        <span>${l.reason}</span><span>${l.count} 人（${l.ratio}%）</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${l.ratio}%;background:${l.color || '#2563eb'}"></div></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">应对策略：${l.strategy || '-'}</div>
+    </div>`).join('');
+
+  const stus = (db.members || []).filter(st => currentCampus === 'all' || st.campus === currentCampus);
+  document.getElementById('deliveryTableWrap').innerHTML = `
+    <table>
+      <thead><tr><th>成员</th><th>分部</th><th>岗位档位</th><th>实训模块</th><th>任务进度</th><th>验收正确率</th><th>状态诊断</th></tr></thead>
+      <tbody>${stus.map(st => `
+        <tr>
+          <td><b>${st.name}</b></td><td>${st.campus}</td><td>${st.grade}</td><td>${st.lib}</td>
+          <td style="min-width:140px;">
+            <div style="font-size:12px;margin-bottom:2px;">${st.progress}% (${st.learned_words}/${st.total_words})</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, st.progress)}%"></div></div>
+          </td>
+          <td>${st.exam_rate}%</td>
+          <td><span class="badge ${st.progress >= 100 ? 'badge-green' : 'badge-blue'}">${st.status_tag || st.status}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function renderCrmList() {
+  const db = window.__AIOPS_MEMBERS_DB__;
+  const list = (db && db.members) ? db.members : [];
+  const q = (document.getElementById('crmSearch').value || '').trim().toLowerCase();
+  const filtered = list.filter(s => {
+    const hay = `${s.id} ${s.meta?.name || ''} ${s.meta?.campus || ''} ${s.basic?.grade || ''} ${s.exp?.targetGoal || ''}`.toLowerCase();
+    return !q || hay.includes(q);
+  });
+  document.getElementById('crmCount').textContent = `${filtered.length} 人`;
+  if (!selectedMemberId && filtered.length) selectedMemberId = filtered[0].id;
+  document.getElementById('crmList').innerHTML = filtered.map(s => {
+    const signed = s.contract?.signed;
+    return `
+      <div class="member-item ${s.id === selectedMemberId ? 'active' : ''}" onclick="selectMember('${s.id}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b>${s.meta?.name || s.id}</b>
+          <span class="badge ${signed ? 'badge-green' : 'badge-amber'}">${signed ? '已成单' : '跟进中'}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+          ${s.id} ｜ ${s.meta?.campus || '-'} ｜ ${s.basic?.grade || '-'}
+        </div>
+      </div>`;
+  }).join('') || '<div class="card-sub">无匹配成员</div>';
+  renderCrmDetail();
+}
+
+function selectMember(id) {
+  selectedMemberId = id;
+  renderCrmList();
+}
+
+function renderCrmDetail() {
+  const db = window.__AIOPS_MEMBERS_DB__;
+  const s = (db?.members || []).find(x => x.id === selectedMemberId);
+  const el = document.getElementById('crmDetail');
+  if (!s) { el.innerHTML = '<div class="card-sub">请选择左侧成员</div>'; return; }
+  const f = s.followup || {};
+  el.innerHTML = `
+    <div class="card-header">
+      <div>
+        <div class="card-title">${s.meta?.name} <span style="font-size:13px;color:var(--muted);font-weight:500;">(${s.id})</span></div>
+        <div class="card-sub">${s.meta?.campus} ｜ ${s.basic?.grade} ｜ 目标方向：${s.exp?.targetGoal || '-'}</div>
+      </div>
+      <span class="badge ${s.contract?.signed ? 'badge-green' : 'badge-amber'}">${s.verdict?.type || '跟进中'}</span>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-label">前置实操耗时</div><div class="kpi-val" style="font-size:20px;">${s.exp?.minutes ?? '-'} min</div><div class="kpi-meta">报错数：${s.exp?.errors ?? 0}</div></div>
+      <div class="kpi-box"><div class="kpi-label">匹配实训模块</div><div class="kpi-val" style="font-size:20px;">${s.exp?.bookCode || '-'}</div><div class="kpi-meta">${s.exp?.bookRaw || '-'}</div></div>
+      <div class="kpi-box"><div class="kpi-label">当前交付进度</div><div class="kpi-val" style="font-size:20px;">${s.delivery?.progress ?? 0}%</div><div class="kpi-meta">${s.delivery?.status || '-'}</div></div>
+    </div>
+    <h4 style="font-size:13.5px;margin:12px 0 6px;">背景与核心诉求</h4>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+      优势：${s.bg?.strength || '-'} ｜ 痛点：${s.bg?.weakness || '-'} ｜ 关键顾虑：${s.decisionMaker?.concern || '-'}
+    </p>
+    <h4 style="font-size:13.5px;margin:12px 0 6px;">T+0 / T+1 / T+3 / T+7 阶梯回访轨迹</h4>
+    <table>
+      <thead><tr><th>节点</th><th>执行记录</th></tr></thead>
+      <tbody>
+        <tr><td><b>T+0</b></td><td>${f.t0 || '待补录'}</td></tr>
+        <tr><td><b>T+1</b></td><td>${f.t1 || '待跟进'}</td></tr>
+        <tr><td><b>T+3</b></td><td>${f.t3 || '待跟进'}</td></tr>
+        <tr><td><b>T+7</b></td><td>${f.t7 || '待跟进'}</td></tr>
+      </tbody>
+    </table>`;
+}
+
+function runRoiCalc() {
+  const freq = Math.max(1, Number(document.getElementById('roiFreq').value) || 0);
+  const manual = Math.max(1, Number(document.getElementById('roiManualMin').value) || 0);
+  const ai = Math.max(0.5, Number(document.getElementById('roiAiMin').value) || 0);
+  const rate = Math.max(1, Number(document.getElementById('roiRate').value) || 0);
+  const savedWeekH = ((manual - ai) * freq) / 60;
+  const savedYearH = savedWeekH * 48;
+  const savedYearY = Math.round(savedYearH * rate);
+  const speedup = (manual / ai).toFixed(1);
+  document.getElementById('roiOutput').innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">单次处理提速倍率</div><div class="kpi-val" style="color:var(--primary)">${speedup}x</div><div class="kpi-meta">${manual} 分钟 → ${ai} 分钟</div></div>
+    <div class="kpi-box"><div class="kpi-label">每周净节省工时</div><div class="kpi-val" style="color:var(--green)">${savedWeekH.toFixed(1)} h</div><div class="kpi-meta">每周 ${freq} 次重复任务</div></div>
+    <div class="kpi-box"><div class="kpi-label">年度累计释放工时</div><div class="kpi-val">${Math.round(savedYearH)} h</div><div class="kpi-meta">按每年 48 工作周折算</div></div>
+    <div class="kpi-box"><div class="kpi-label">年度折算人力价值</div><div class="kpi-val" style="color:var(--green)">¥${savedYearY.toLocaleString()}</div><div class="kpi-meta">按 ¥${rate}/h 测算</div></div>
+  `;
+}
+
+function renderPatterns() {
+  const q = (document.getElementById('patternSearch').value || '').trim().toLowerCase();
+  const items = PROMPT_PATTERNS.filter(p => !q || `${p.tag} ${p.title} ${p.desc} ${p.snippet}`.toLowerCase().includes(q));
+  document.getElementById('patternGrid').innerHTML = items.map(p => `
+    <div class="pattern-card">
+      <div class="pattern-tag">${p.tag}</div>
+      <div class="pattern-title">${p.title}</div>
+      <div class="pattern-desc">${p.desc}</div>
+      <div class="code-snippet">${p.snippet}</div>
+    </div>`).join('');
+}
+
+function renderSopResults() {
+  const idx = window.__AIOPS_SOP_INDEX__;
+  const sections = idx?.sections || [];
+  document.getElementById('sopMeta').textContent =
+    `索引源：${idx?.source || 'AI_Ops_SOP_Demo.md'} ｜ 共 ${sections.length} 个核心章节`;
+  const q = (document.getElementById('sopQuery').value || '').trim();
+  const hits = sections.filter(s => !q || `${s.ch} ${s.title} ${s.text}`.includes(q));
+  document.getElementById('sopResults').innerHTML = hits.map(s => {
+    const hl = str => q ? str.split(q).join(`<mark>${q}</mark>`) : str;
+    return `
+      <div class="sop-hit">
+        <div style="font-size:12px;color:var(--primary);font-weight:700;">${s.ch} · ${s.sec}</div>
+        <div style="font-size:14.5px;font-weight:700;margin:2px 0 6px;">${hl(s.title)}</div>
+        <div style="font-size:13px;color:var(--muted);">${hl(s.text)}</div>
+      </div>`;
+  }).join('') || '<div class="card-sub">未检索到匹配条款</div>';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderDashboard();
+  renderCrmList();
+  runRoiCalc();
+  renderPatterns();
+  renderSopResults();
+});
+</script>
+</body>
+</html>

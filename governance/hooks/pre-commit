@@ -1,0 +1,37 @@
+#!/bin/bash
+# EduOps工作区 · 轻量 pre-commit 门禁
+# 仅在暂存区包含 prod/ 改动时触发，运行秒级只读 selfcheck.py（不含 LibreOffice 重算，不写盘、不污染工作区）。
+# 紧急情况可用 git commit --no-verify 绕过，但事后必须手动补跑 selfcheck.py。
+
+set -e
+
+if ! git -c core.quotepath=false diff --cached --name-only | grep -q '^prod/'; then
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+SELFCHECK="$REPO_ROOT/prod/workbench/_系统/selfcheck.py"
+
+if [ ! -f "$SELFCHECK" ]; then
+  echo "⚠️  未找到 $SELFCHECK，跳过 pre-commit 自检。"
+  exit 0
+fi
+
+# 解释器优先级：环境变量 XWJ_PYTHON > WorkBuddy 默认软链 > 系统 python3
+if [ -n "${XWJ_PYTHON:-}" ] && [ -x "$XWJ_PYTHON" ]; then
+  PY="$XWJ_PYTHON"
+elif [ -x "$HOME/.workbuddy/binaries/python/envs/default/bin/python" ]; then
+  PY="$HOME/.workbuddy/binaries/python/envs/default/bin/python"
+else
+  PY="$(command -v python3)"
+fi
+
+echo "🔍 [pre-commit] 检测到 prod/ 改动，正在执行只读自检 ($PY)..."
+if ! "$PY" "$SELFCHECK"; then
+  echo ""
+  echo "⛔️ [pre-commit] selfcheck.py 未通过，本次提交已拦截。"
+  echo "   请修复上述 ERROR 后重试；如确需紧急绕过，请使用：git commit --no-verify（事后须补跑自检）。"
+  exit 1
+fi
+
+echo "✅ [pre-commit] selfcheck.py 通过，放行提交。"
